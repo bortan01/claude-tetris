@@ -83,7 +83,17 @@ jobs:
                (con la herramienta Write). NO publiques comentarios en el issue: un paso posterior
                del workflow lo hace por ti.
 
-            Formato del diagnóstico (Markdown, en español):
+            El diagnóstico se publica tal cual como comentario de GitHub, así que debe estar
+            escrito en GitHub Flavored Markdown (GFM) válido que GitHub renderice correctamente:
+            - Encabezados con `#`, listas con `-` o `1.`, negritas con `**texto**`.
+            - Código en línea con comillas invertidas y bloques de código con triple comilla
+              invertida indicando el lenguaje (por ejemplo ```js).
+            - Tablas GFM si ayudan a comparar; deja una línea en blanco antes y después de
+              encabezados, listas, tablas y bloques de código.
+            - Referencias a código como `archivo:línea` o enlaces relativos al repositorio.
+            - No envuelvas todo el documento en un bloque de código ni uses HTML innecesario.
+
+            Formato del diagnóstico (GitHub Flavored Markdown, en español):
 
             ## 🔍 Diagnóstico automático
 
