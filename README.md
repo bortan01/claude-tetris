@@ -86,6 +86,8 @@ Después abre `http://localhost:8000` en el navegador.
 | `Espacio` | Hard drop (caída instantánea)     |
 | `P`       | Pausar / reanudar                 |
 
+El botón **Modo claro / Modo oscuro** (bajo el título) alterna el tema. Por defecto el juego arranca en oscuro; la preferencia se guarda en `localStorage`. Los colores del tema son variables CSS en `style.css` (`:root` y `:root[data-theme="light"]`).
+
 ---
 
 ## Cómo funciona
