@@ -13,6 +13,8 @@ const COLORS = [
   '#e57373', // Z - red
   '#90caf9', // J - azul pálido
   '#ffb74d', // L - orange
+  '#9e9e9e', // Tuerca - gris metálico
+  '#ff1744', // Bomba - rojo intenso
 ];
 
 const PIECES = [
@@ -24,7 +26,12 @@ const PIECES = [
   [[5,5,0],[0,5,5],[0,0,0]],                  // Z
   [[6,0,0],[6,6,6],[0,0,0]],                  // J
   [[0,0,7],[7,7,7],[0,0,0]],                  // L
+  [[8,8,8],[8,0,8],[8,8,8]],                  // Tuerca (centro vacío)
+  [[9]],                                       // Bomba (power-up)
 ];
+
+const BOMB = 9;
+const BOMB_CHANCE = 0.1; // probabilidad de que la siguiente pieza sea una bomba
 
 const LINE_SCORES = [0, 100, 300, 500, 800];
 
@@ -69,7 +76,10 @@ function createBoard() {
 }
 
 function randomPiece() {
-  const type = Math.floor(Math.random() * 7) + 1;
+  // La bomba es el último tipo: se sortea aparte del resto de piezas
+  const type = Math.random() < BOMB_CHANCE
+    ? BOMB
+    : Math.floor(Math.random() * (BOMB - 1)) + 1;
   const shape = PIECES[type].map(row => [...row]);
   return { type, shape, x: Math.floor(COLS / 2) - Math.floor(shape[0].length / 2), y: 0 };
 }
@@ -115,6 +125,13 @@ function merge() {
         board[current.y + r][current.x + c] = current.shape[r][c];
 }
 
+// Vacía el área de 3×3 centrada en la bomba (recortada a los bordes del tablero)
+function explode(cx, cy) {
+  for (let r = Math.max(0, cy - 1); r <= Math.min(ROWS - 1, cy + 1); r++)
+    for (let c = Math.max(0, cx - 1); c <= Math.min(COLS - 1, cx + 1); c++)
+      board[r][c] = 0;
+}
+
 function clearLines() {
   let cleared = 0;
   for (let r = ROWS - 1; r >= 0; r--) {
@@ -158,8 +175,12 @@ function softDrop() {
 }
 
 function lockPiece() {
-  merge();
-  clearLines();
+  if (current.type === BOMB) {
+    explode(current.x, current.y);
+  } else {
+    merge();
+    clearLines();
+  }
   spawn();
 }
 
