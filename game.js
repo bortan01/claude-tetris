@@ -71,6 +71,22 @@ function applyTheme(theme, persist) {
   if (current && next) { draw(); drawNext(); }
 }
 
+// ---- Skins (definidas en skins.js) ----
+const skinSelect = document.getElementById('skin-select');
+let skin = SKINS.retro;
+
+function applySkin(name, persist) {
+  const valid = validSkin(name);
+  skin = SKINS[valid];
+  document.documentElement.dataset.skin = valid;
+  skinSelect.value = valid;
+  if (persist) {
+    try { localStorage.setItem('skin', valid); } catch (e) {}
+  }
+  // Reaplicar el tema relee las variables CSS de la skin y repinta
+  applyTheme(document.documentElement.dataset.theme, false);
+}
+
 function createBoard() {
   return Array.from({ length: ROWS }, () => new Array(COLS).fill(0));
 }
@@ -201,14 +217,11 @@ function updateHUD() {
 
 function drawBlock(context, x, y, colorIndex, size, alpha) {
   if (!colorIndex) return;
-  const color = COLORS[colorIndex];
+  // save/restore evita que la skin filtre alfa, shadowBlur, etc.
+  context.save();
   context.globalAlpha = alpha ?? 1;
-  context.fillStyle = color;
-  context.fillRect(x * size + 1, y * size + 1, size - 2, size - 2);
-  // highlight
-  context.fillStyle = highlightColor;
-  context.fillRect(x * size + 1, y * size + 1, size - 2, 4);
-  context.globalAlpha = 1;
+  skin.drawBlock(context, x * size, y * size, size, skin.colors[colorIndex], alpha ?? 1);
+  context.restore();
 }
 
 function drawGrid() {
@@ -321,6 +334,7 @@ function init() {
 }
 
 document.addEventListener('keydown', e => {
+  if (e.target.closest?.('input, select, textarea')) return;
   if (e.code === 'KeyP') { togglePause(); return; }
   if (paused || gameOver) return;
   switch (e.code) {
@@ -353,6 +367,15 @@ themeToggle.addEventListener('click', () => {
   themeToggle.blur(); // evita que Space (hard drop) reactive el botón
 });
 
+skinSelect.addEventListener('change', () => {
+  applySkin(skinSelect.value, true);
+  skinSelect.blur(); // devuelve el teclado al juego
+});
+skinSelect.addEventListener('keydown', e => {
+  if (e.code === 'Escape') skinSelect.blur(); // cerrado sin elegir: no hay change
+});
+
 applyTheme(document.documentElement.dataset.theme === 'light' ? 'light' : 'dark', false);
+applySkin(document.documentElement.dataset.skin, false);
 
 init();

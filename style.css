@@ -41,6 +41,145 @@
   --block-highlight: rgba(255, 255, 255, 0.35);
 }
 
+/* ---- Skins (retro = valores por defecto de los temas) ---- */
+/* Cada skin redefine las mismas variables en oscuro y en claro */
+:root[data-skin="neon"] {
+  --bg: #050508;
+  --text: #e8e8ff;
+  --accent: #00f0ff;
+  --accent-glow: rgba(0, 240, 255, 0.8);
+  --accent-hover: #7df9ff;
+  --on-accent: #000000;
+  --canvas-bg: #000000;
+  --canvas-border: #ff2bd6;
+  --canvas-shadow: rgba(255, 43, 214, 0.35);
+  --label: #8f80d8;
+  --muted: #9a9ab8;
+  --kbd-bg: #141428;
+  --kbd-border: #3d3570;
+  --kbd-text: #c0b8f0;
+  --overlay-bg: rgba(0, 0, 0, 0.75);
+  --danger: #ff2b6d;
+  --grid: #16162a;
+}
+
+:root[data-skin="neon"][data-theme="light"] {
+  --bg: #f3efff;
+  --text: #1d1433;
+  --accent: #a300a8;
+  --accent-glow: rgba(214, 59, 214, 0.5);
+  --accent-hover: #7d0081;
+  --on-accent: #ffffff;
+  --canvas-bg: #000000;
+  --canvas-border: #d63bd6;
+  --canvas-shadow: rgba(163, 0, 168, 0.35);
+  --label: #6a5a94;
+  --muted: #5b4d80;
+  --kbd-bg: #e7defc;
+  --kbd-border: #c3b0ef;
+  --kbd-text: #41316b;
+  --overlay-bg: rgba(243, 239, 255, 0.88);
+  --danger: #c4003f;
+  --grid: #16162a;
+}
+
+:root[data-skin="pastel"] {
+  --bg: #2b2838;
+  --text: #f3eefa;
+  --accent: #c9b6f2;
+  --accent-glow: rgba(201, 182, 242, 0.3);
+  --accent-hover: #ddd0fa;
+  --on-accent: #2b2838;
+  --canvas-bg: #353145;
+  --canvas-border: #4a4560;
+  --canvas-shadow: rgba(0, 0, 0, 0.35);
+  --label: #9d95b8;
+  --muted: #aca5c2;
+  --kbd-bg: #3d3850;
+  --kbd-border: #554e6e;
+  --kbd-text: #d5cfe6;
+  --overlay-bg: rgba(43, 40, 56, 0.8);
+  --danger: #ffa3b1;
+  --grid: #3f3a51;
+}
+
+:root[data-skin="pastel"][data-theme="light"] {
+  --bg: #fdf3f6;
+  --text: #4a4058;
+  --accent: #7a5bb5;
+  --accent-glow: rgba(122, 91, 181, 0.2);
+  --accent-hover: #674a9e;
+  --on-accent: #ffffff;
+  --canvas-bg: #fffdf9;
+  --canvas-border: #ecd9e4;
+  --canvas-shadow: rgba(150, 110, 150, 0.2);
+  --label: #786b8e;
+  --muted: #6b6080;
+  --kbd-bg: #f6e6f0;
+  --kbd-border: #dfc6da;
+  --kbd-text: #5a4d6b;
+  --overlay-bg: rgba(253, 243, 246, 0.82);
+  --danger: #c2475f;
+  --grid: #f3e9ef;
+}
+
+:root[data-skin="pixel"] {
+  --bg: #10142b;
+  --text: #e8ecff;
+  --accent: #ffd23f;
+  --accent-glow: transparent;
+  --accent-hover: #ffe27a;
+  --on-accent: #10142b;
+  --canvas-bg: #060818;
+  --canvas-border: #4b5a9e;
+  --canvas-shadow: rgba(0, 0, 0, 0.6);
+  --label: #7f8cc9;
+  --muted: #9aa4d4;
+  --kbd-bg: #1f2750;
+  --kbd-border: #4b5a9e;
+  --kbd-text: #c5cdf5;
+  --overlay-bg: rgba(16, 20, 43, 0.82);
+  --danger: #ff5a5a;
+  --grid: #171c3a;
+}
+
+:root[data-skin="pixel"][data-theme="light"] {
+  --bg: #e8e4d0;
+  --text: #2a2a2a;
+  --accent: #9c3a00;
+  --accent-glow: transparent;
+  --accent-hover: #7a2d00;
+  --on-accent: #ffffff;
+  --canvas-bg: #f8f5e6;
+  --canvas-border: #5a5646;
+  --canvas-shadow: rgba(60, 55, 30, 0.25);
+  --label: #66614d;
+  --muted: #57533f;
+  --kbd-bg: #d9d4ba;
+  --kbd-border: #8c8668;
+  --kbd-text: #3d3a2a;
+  --overlay-bg: rgba(232, 228, 208, 0.85);
+  --danger: #b3261e;
+  --grid: #e6e2cc;
+}
+
+[data-skin="pastel"] :is(#board, #next-canvas, .overlay) {
+  border-radius: 10px;
+}
+
+[data-skin="pastel"] #restart-btn {
+  border-radius: 999px;
+}
+
+[data-skin="pixel"] body,
+[data-skin="pixel"] :is(#theme-toggle, #skin-select, #restart-btn) {
+  font-family: 'Courier New', Courier, monospace;
+}
+
+[data-skin="pixel"] :is(#board, #next-canvas, .overlay, #theme-toggle, #skin-select, #restart-btn, kbd) {
+  border-radius: 0;
+}
+
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
@@ -132,8 +271,15 @@ body {
   transition: background 0.2s, border-color 0.2s;
 }
 
-/* ---- Toggle de tema ---- */
-#theme-toggle {
+/* ---- Barra: toggle de tema y selector de skin ---- */
+.toolbar {
+  display: flex;
+  gap: 8px;
+  align-self: flex-start;
+}
+
+#theme-toggle,
+#skin-select {
   background: var(--kbd-bg);
   color: var(--text);
   border: 1px solid var(--kbd-border);
@@ -142,15 +288,16 @@ body {
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
-  align-self: flex-start;
   transition: background 0.2s, border-color 0.2s;
 }
 
-#theme-toggle:hover {
+#theme-toggle:hover,
+#skin-select:hover {
   border-color: var(--accent);
 }
 
-#theme-toggle:focus-visible {
+#theme-toggle:focus-visible,
+#skin-select:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
