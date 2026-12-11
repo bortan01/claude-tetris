@@ -178,8 +178,10 @@ function lockPiece() {
   if (current.type === BOMB) {
     explode(current.x, current.y);
   } else {
+    const prevLines = lines;
     merge();
     clearLines();
+    gameStats.registerLock(lines - prevLines, lines);
   }
   spawn();
 }
@@ -306,6 +308,7 @@ function init() {
   board = createBoard();
   score = 0;
   lines = 0;
+  gameStats.startGame();
   level = 1;
   paused = false;
   gameOver = false;
