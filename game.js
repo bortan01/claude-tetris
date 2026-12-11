@@ -267,6 +267,7 @@ function endGame() {
   overlayTitle.textContent = 'GAME OVER';
   overlayScore.textContent = `Puntuación: ${score.toLocaleString()}`;
   overlay.classList.remove('hidden');
+  Records.showGameOver(score, lines, level);
 }
 
 function togglePause() {
@@ -303,6 +304,7 @@ function loop(ts) {
 }
 
 function init() {
+  Records.newGame();
   board = createBoard();
   score = 0;
   lines = 0;
@@ -321,6 +323,11 @@ function init() {
 }
 
 document.addEventListener('keydown', e => {
+  if (e.target.closest?.('input, select, textarea')) return;
+  if (!current) { // pantalla de inicio: aún no hay partida
+    if (e.code === 'Enter' && !e.repeat && !e.target.closest?.('button')) init();
+    return;
+  }
   if (e.code === 'KeyP') { togglePause(); return; }
   if (paused || gameOver) return;
   switch (e.code) {
@@ -346,6 +353,7 @@ document.addEventListener('keydown', e => {
 });
 
 restartBtn.addEventListener('click', init);
+document.getElementById('play-btn').addEventListener('click', init);
 
 themeToggle.addEventListener('click', () => {
   const isLight = document.documentElement.dataset.theme === 'light';
@@ -355,4 +363,4 @@ themeToggle.addEventListener('click', () => {
 
 applyTheme(document.documentElement.dataset.theme === 'light' ? 'light' : 'dark', false);
 
-init();
+Records.showStart();

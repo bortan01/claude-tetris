@@ -235,3 +235,122 @@ kbd {
 #restart-btn:hover {
   background: var(--accent-hover);
 }
+
+/* ---- Pantalla de inicio y récords ---- */
+#play-btn,
+#record-form button {
+  background: var(--accent);
+  color: var(--on-accent);
+  border: none;
+  border-radius: 6px;
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  letter-spacing: 1px;
+  transition: background 0.15s;
+}
+
+#play-btn {
+  padding: 12px 40px;
+  font-size: 18px;
+}
+
+#play-btn:hover,
+#record-form button:hover {
+  background: var(--accent-hover);
+}
+
+.start-hint,
+#records-empty {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.best-stats:empty,
+#record-status:empty {
+  display: none;
+}
+
+#records,
+#game-over-records:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+#records {
+  margin-top: 8px;
+  background: var(--canvas-bg);
+  border: 1px solid var(--canvas-border);
+  border-radius: 6px;
+  padding: 14px 16px;
+}
+
+#records .label {
+  color: var(--muted);
+}
+
+#records-table {
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+#records-table th {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+#records-table th,
+#records-table td {
+  padding: 4px 8px;
+  text-align: right;
+  white-space: pre;
+}
+
+#records-table th:nth-child(2),
+#records-table td:nth-child(2) {
+  text-align: left;
+}
+
+#records-table .record-current td {
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 700;
+}
+
+#record-status {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+#record-form:not([hidden]) {
+  display: flex;
+  gap: 8px;
+}
+
+#record-name {
+  width: 150px;
+  background: var(--canvas-bg);
+  color: var(--text);
+  border: 1px solid var(--kbd-border);
+  border-radius: 6px;
+  padding: 8px 10px;
+  font: inherit;
+  font-size: 14px;
+  -webkit-user-select: text; /* Safari no deja escribir con user-select: none */
+  user-select: text;
+}
+
+#reset-records-btn {
+  background: none;
+  color: var(--danger);
+  border: 1px solid var(--danger);
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 11px;
+  cursor: pointer;
+}
